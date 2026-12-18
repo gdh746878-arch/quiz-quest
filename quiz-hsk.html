@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Quest HSK</title>
+<meta name="claude:search" content="เกมตอบคำถามต่อสู้มอนสเตอร์ฝึกคำศัพท์และประโยคภาษาจีน HSK 1-3 ระดับ ม.ต้นและ ม.ปลาย มี 15 ข้อต่อรอบ คะแนน ระดับความเก่ง ธีมสีหลายแบบ คำใบ้ และบันทึกประวัติการเล่น คล้ายเกม RPG 2D">
+<style>
+:root{--bg:#f4f1ea;--card:#fff;--ink:#1d1b2e;--mut:#6b6880;--line:#d9d4c7;--acc:#6d4aff;--acc2:#a78bfa;--onacc:#fff;--hp:#e5484d;--xp:#f5a524;--ok:#2f9e5b;--sky:linear-gradient(#bfe3ff,#f4f1ea);--sh:0 6px 18px rgba(0,0,0,.08);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15131f;--card:#201d30;--ink:#f1eefc;--mut:#a29fbb;--line:#37334d;--sky:linear-gradient(#2a2550,#15131f);--sh:0 6px 18px rgba(0,0,0,.4)}}
+:root[data-theme="forest"]{--bg:#0e2218;--card:#16352a;--ink:#ecfdf3;--mut:#9bc5ae;--line:#2a5a45;--acc:#10b981;--acc2:#6ee7b7;--onacc:#04251a;--sky:linear-gradient(#2a7a57,#0e2218);--sh:0 6px 18px rgba(0,0,0,.4)}
+:root[data-theme="ocean"]{--bg:#e6f4fb;--card:#fff;--ink:#0b2a3d;--mut:#55788c;--line:#bcdcec;--acc:#0284c7;--acc2:#38bdf8;--onacc:#fff;--sky:linear-gradient(#8fd3f4,#e6f4fb);--sh:0 6px 18px rgba(2,132,199,.15)}
+:root[data-theme="sakura"]{--bg:#fff1f5;--card:#fff;--ink:#3b1d2a;--mut:#8a6272;--line:#f3cdd9;--acc:#db2777;--acc2:#f472b6;--onacc:#fff;--sky:linear-gradient(#ffc2d6,#fff1f5);--sh:0 6px 18px rgba(219,39,119,.15)}
+:root[data-theme="night"]{--bg:#0d0b1e;--card:#1a1635;--ink:#f0ecff;--mut:#a8a2d0;--line:#342d63;--acc:#8b5cf6;--acc2:#c4b5fd;--onacc:#fff;--sky:linear-gradient(#41308a,#0d0b1e);--sh:0 6px 18px rgba(0,0,0,.5)}
+:root[data-theme="sun"]{--bg:#fff6e5;--card:#fff;--ink:#3a2310;--mut:#8a6a4a;--line:#f0d9b0;--acc:#ea580c;--acc2:#fb923c;--onacc:#fff;--sky:linear-gradient(#ffd08a,#fff6e5);--sh:0 6px 18px rgba(234,88,12,.15)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai","Noto Sans SC",sans-serif;display:flex;justify-content:center;transition:background .3s}
+#app{width:100%;max-width:480px;padding:14px}
+h1{font-size:20px;margin:0 0 8px;text-align:center}
+#thm{display:flex;justify-content:center;gap:6px;margin-bottom:10px}
+#thm button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:17px;padding:0}
+#thm button.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;transition:width .35s}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);margin:4px 0}
+.arena{background:var(--sky);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;display:flex;justify-content:space-between;align-items:flex-end;min-height:150px;box-shadow:var(--sh);position:relative}
+.unit{text-align:center;width:44%}
+.sp{font-size:64px;line-height:1.1;transition:transform .15s}
+.hit{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.dash{transform:translateX(60px) scale(1.15)}
+.fl{position:absolute;font-weight:700;font-size:22px;pointer-events:none;animation:up .8s forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--sh)}
+.q p{margin:0 0 10px;font-size:17px;font-weight:600}
+.hz{font-size:28px;font-weight:700;line-height:1.4}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.4}
+.opt small{color:var(--mut)}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.opt.ok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.no{background:var(--hp);color:#fff;border-color:var(--hp)}
+.log{min-height:20px;text-align:center;font-size:14px;margin:8px 0;color:var(--mut)}
+.btn{display:block;margin:12px auto 0;padding:12px 28px;border:0;border-radius:12px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:var(--onacc);font-size:16px;font-weight:600}
+.btn:disabled{opacity:.4}
+.btn.g{background:var(--line);color:var(--ink)}
+.over{text-align:center;padding:16px 6px}
+.score{font-size:34px;font-weight:800;color:var(--xp)}
+.rank{font-size:20px;font-weight:700;margin:4px 0}
+details{border-bottom:1px solid var(--line);padding:6px 0;font-size:14px}
+summary{cursor:pointer}
+.dsc{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:18px}
+</style>
+</head>
+<body>
+<div id="app">
+<h1>⚔️ Quiz Quest HSK</h1>
+<div id="thm"></div>
+<div class="row"><span id="lv"></span><span id="st"></span></div>
+<div class="bar"><i id="xp" style="background:var(--xp)"></i></div>
+<div class="arena" id="arena">
+<div class="unit"><div class="sp" id="hero">🧙</div><div class="bar"><i id="hhp" style="background:var(--hp)"></i></div><div class="row"><span>HP</span><span id="hv"></span></div></div>
+<div class="unit"><div class="sp" id="mon"></div><div class="bar"><i id="mhp" style="background:var(--hp)"></i></div><div class="row"><span id="mn"></span><span id="mv"></span></div></div>
+</div>
+<div class="log" id="log"></div>
+<div class="log" id="trk" style="font-size:12px;margin:0 0 8px"></div>
+<div class="q" id="qbox"></div>
+</div>
+<script>
+/* ===== ตั้งค่า =====
+mode: "auto" (ใน Claude ใช้บัญชี claude.ai / ถ้ามี url เลือกให้เอง / ไม่งั้นเก็บในเครื่อง)
+      "supabase" | "sheets" | "airtable" | "claude" | "local"
+url:  Supabase Project URL หรือ ลิงก์ Apps Script (/exec) หรือ ลิงก์ Cloudflare Worker
+key:  Supabase anon key (ใช้เฉพาะ Supabase) */
+var CFG={mode:"auto",url:"",key:""};
+
+var Q=15;
+var V={
+1:["你好|nǐ hǎo|สวัสดี","谢谢|xièxie|ขอบคุณ","吃|chī|กิน","喝|hē|ดื่ม","学校|xuéxiào|โรงเรียน","朋友|péngyou|เพื่อน","猫|māo|แมว","苹果|píngguǒ|แอปเปิล","老师|lǎoshī|ครู","水果|shuǐguǒ|ผลไม้","医生|yīshēng|หมอ","学习|xuéxí|เรียน","漂亮|piàoliang|สวย","天气|tiānqì|อากาศ","喜欢|xǐhuan|ชอบ"],
+2:["因为|yīnwèi|เพราะว่า","便宜|piányi|ราคาถูก","快乐|kuàilè|มีความสุข","房间|fángjiān|ห้อง","旅游|lǚyóu|ท่องเที่ยว","咖啡|kāfēi|กาแฟ","开始|kāishǐ|เริ่ม","运动|yùndòng|ออกกำลังกาย","手机|shǒujī|โทรศัพท์มือถือ","生病|shēngbìng|ป่วย","机场|jīchǎng|สนามบิน","非常|fēicháng|มาก","颜色|yánsè|สี","考试|kǎoshì|สอบ","问题|wèntí|ปัญหา, คำถาม"],
+3:["环境|huánjìng|สิ่งแวดล้อม","担心|dānxīn|กังวล","照顾|zhàogù|ดูแล","终于|zhōngyú|ในที่สุด","帮助|bāngzhù|ช่วยเหลือ","比赛|bǐsài|การแข่งขัน","经常|jīngcháng|บ่อยๆ","欢迎|huānyíng|ยินดีต้อนรับ","健康|jiànkāng|สุขภาพดี","简单|jiǎndān|ง่าย","邻居|línjū|เพื่อนบ้าน","突然|tūrán|ทันใดนั้น","爱好|àihào|งานอดิเรก","聪明|cōngmíng|ฉลาด","会议|huìyì|การประชุม"]};
+var T={
+1:["我是学生。|Wǒ shì xuésheng.|ฉันเป็นนักเรียน|学生=นักเรียน","他喝水。|Tā hē shuǐ.|เขาดื่มน้ำ|喝=ดื่ม","我爱我的家。|Wǒ ài wǒ de jiā.|ฉันรักบ้านของฉัน|爱=รัก","今天天气很好。|Jīntiān tiānqì hěn hǎo.|วันนี้อากาศดีมาก|天气=อากาศ","我想吃苹果。|Wǒ xiǎng chī píngguǒ.|ฉันอยากกินแอปเปิล|苹果=แอปเปิล","她是我的老师。|Tā shì wǒ de lǎoshī.|เธอเป็นครูของฉัน|老师=ครู","这只猫很大。|Zhè zhī māo hěn dà.|แมวตัวนี้ตัวใหญ่มาก|猫=แมว","我在学校学习。|Wǒ zài xuéxiào xuéxí.|ฉันเรียนอยู่ที่โรงเรียน|学校=โรงเรียน","他有两个朋友。|Tā yǒu liǎng gè péngyou.|เขามีเพื่อนสองคน|两=สอง","明天我去北京。|Míngtiān wǒ qù Běijīng.|พรุ่งนี้ฉันไปปักกิ่ง|北京=ปักกิ่ง","我喜欢学习汉语。|Wǒ xǐhuan xuéxí Hànyǔ.|ฉันชอบเรียนภาษาจีน|汉语=ภาษาจีน","水果很好吃。|Shuǐguǒ hěn hǎochī.|ผลไม้อร่อยมาก|水果=ผลไม้","她是一个漂亮的医生。|Tā shì yí gè piàoliang de yīshēng.|เธอเป็นหมอที่สวย|医生=หมอ","我的朋友在学校。|Wǒ de péngyou zài xuéxiào.|เพื่อนของฉันอยู่ที่โรงเรียน|朋友=เพื่อน","我家有一只猫。|Wǒ jiā yǒu yì zhī māo.|บ้านฉันมีแมวหนึ่งตัว|家=บ้าน"],
+2:["我觉得这个房间太小了。|Wǒ juéde zhège fángjiān tài xiǎo le.|ฉันรู้สึกว่าห้องนี้เล็กเกินไป|房间=ห้อง","他每天早上跑步。|Tā měitiān zǎoshang pǎobù.|เขาวิ่งทุกเช้า|跑步=วิ่ง","这件衣服很便宜。|Zhè jiàn yīfu hěn piányi.|เสื้อผ้าตัวนี้ราคาถูกมาก|便宜=ราคาถูก","我们明天去机场。|Wǒmen míngtiān qù jīchǎng.|พรุ่งนี้พวกเราไปสนามบิน|机场=สนามบิน","因为下雨，所以我没出去。|Yīnwèi xiàyǔ, suǒyǐ wǒ méi chūqù.|เพราะฝนตก ฉันจึงไม่ได้ออกไปข้างนอก|因为=เพราะ","她喜欢喝咖啡。|Tā xǐhuan hē kāfēi.|เธอชอบดื่มกาแฟ|咖啡=กาแฟ","他今天生病了。|Tā jīntiān shēngbìng le.|วันนี้เขาป่วย|生病=ป่วย","我的手机在桌子上。|Wǒ de shǒujī zài zhuōzi shàng.|โทรศัพท์ของฉันอยู่บนโต๊ะ|手机=โทรศัพท์มือถือ","你的问题很有意思。|Nǐ de wèntí hěn yǒu yìsi.|คำถามของคุณน่าสนใจมาก|问题=คำถาม","电影八点开始。|Diànyǐng bā diǎn kāishǐ.|หนังเริ่มตอนแปดโมง|开始=เริ่ม","我想去旅游。|Wǒ xiǎng qù lǚyóu.|ฉันอยากไปท่องเที่ยว|旅游=ท่องเที่ยว","明天有考试。|Míngtiān yǒu kǎoshì.|พรุ่งนี้มีสอบ|考试=สอบ","这个颜色非常漂亮。|Zhège yánsè fēicháng piàoliang.|สีนี้สวยมาก|颜色=สี","你喝茶还是咖啡？|Nǐ hē chá háishi kāfēi?|คุณดื่มชาหรือกาแฟ|还是=หรือ","我们一起运动吧。|Wǒmen yìqǐ yùndòng ba.|พวกเรามาออกกำลังกายด้วยกันเถอะ|运动=ออกกำลังกาย"],
+3:["我很担心你的健康。|Wǒ hěn dānxīn nǐ de jiànkāng.|ฉันเป็นห่วงสุขภาพของคุณมาก|担心=กังวล","他终于找到工作了。|Tā zhōngyú zhǎodào gōngzuò le.|ในที่สุดเขาก็หางานได้แล้ว|终于=ในที่สุด","请你帮助我一下。|Qǐng nǐ bāngzhù wǒ yíxià.|ช่วยฉันหน่อยได้ไหม|帮助=ช่วยเหลือ","我经常去公园散步。|Wǒ jīngcháng qù gōngyuán sànbù.|ฉันมักไปเดินเล่นที่สวนสาธารณะ|经常=บ่อยๆ","这个句子很简单。|Zhège jùzi hěn jiǎndān.|ประโยคนี้ง่ายมาก|简单=ง่าย","她照顾生病的妈妈。|Tā zhàogù shēngbìng de māma.|เธอดูแลแม่ที่ป่วย|照顾=ดูแล","我们的邻居很聪明。|Wǒmen de línjū hěn cōngmíng.|เพื่อนบ้านของเราฉลาดมาก|邻居=เพื่อนบ้าน","下午两点有一个会议。|Xiàwǔ liǎng diǎn yǒu yí gè huìyì.|บ่ายสองโมงมีการประชุมหนึ่งครั้ง|会议=การประชุม","他突然说了一句话。|Tā tūrán shuōle yí jù huà.|เขาพูดขึ้นมาประโยคหนึ่งอย่างกะทันหัน|突然=ทันใดนั้น","欢迎你来中国。|Huānyíng nǐ lái Zhōngguó.|ยินดีต้อนรับคุณมาประเทศจีน|欢迎=ยินดีต้อนรับ","请你检查一下作业。|Qǐng nǐ jiǎnchá yíxià zuòyè.|ช่วยตรวจการบ้านหน่อย|检查=ตรวจสอบ","我的爱好是看书。|Wǒ de àihào shì kàn shū.|งานอดิเรกของฉันคือการอ่านหนังสือ|爱好=งานอดิเรก","他的姐姐很聪明。|Tā de jiějie hěn cōngmíng.|พี่สาวของเขาฉลาดมาก|聪明=ฉลาด","比赛已经开始了。|Bǐsài yǐjīng kāishǐ le.|การแข่งขันเริ่มแล้ว|比赛=การแข่งขัน","保护环境很重要。|Bǎohù huánjìng hěn zhòngyào.|การรักษาสิ่งแวดล้อมสำคัญมาก|环境=สิ่งแวดล้อม"]};
+var MON=[["🐛","หนอนเขี้ยว"],["🦇","ค้างคาวดำ"],["👹","ปีศาจโอนิ"],["💀","โครงกระดูก"],["🐲","มังกรเพลิง"],["👾","ราชามอนสเตอร์"]];
+var TH=[["auto","🌗","อัตโนมัติ"],["forest","🌲","ป่ามรกต"],["ocean","🌊","มหาสมุทร"],["sakura","🌸","ซากุระ"],["night","🌌","ราตรีอวกาศ"],["sun","🌅","อาทิตย์อัสดง"]];
+var HERO={auto:"🧙",forest:"🧝",ocean:"🤿",sakura:"🥷",night:"🧑‍🚀",sun:"🤺"};
+var CN={w:"คำศัพท์",s:"ประโยค"},DN={m:"ม.ต้น",u:"ม.ปลาย"},RS={win:"✅ ผ่าน",lose:"💀 แพ้"};
+
+var $=function(i){return document.getElementById(i)};
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+function fd(t){return t?new Date(t).toLocaleString("th-TH",{dateStyle:"short",timeStyle:"short"}):"-"}
+function rk(a){return a>=93?["🏆","ปรมาจารย์"]:a>=80?["💎","ยอดนักรบ"]:a>=65?["🥇","นักรบ"]:a>=45?["🥈","ฝึกหัด"]:["🥉","มือใหม่"]}
+
+/* ===== ธีม ===== */
+function setTh(t){
+if(t=="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",t);
+$("hero").textContent=HERO[t]||"🧙";
+try{localStorage.setItem("qqth",t)}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll("#thm button"),function(b){b.className=b.dataset.t==t?"on":""})}
+(function(){var h="";TH.forEach(function(t){h+='<button data-t="'+t[0]+'" title="'+t[2]+'">'+t[1]+"</button>"});$("thm").innerHTML=h;
+Array.prototype.forEach.call(document.querySelectorAll("#thm button"),function(b){b.onclick=function(){setTh(b.dataset.t)}});
+var s="auto";try{s=localStorage.getItem("qqth")||"auto"}catch(e){}setTh(s)})();
+
+/* ===== ที่เก็บประวัติ (ทุกระบบใช้รูปแบบเดียวกัน) ===== */
+function newDoc(){return{visits:0,plays:0,wins:0,pts:0,best:0,correct:0,total:0,last:null,recent:[]}}
+function upd(m,r){m.plays=(m.plays||0)+1;if(r.result=="win")m.wins=(m.wins||0)+1;m.pts=(m.pts||0)+r.score;m.best=Math.max(m.best||0,r.score);m.correct=(m.correct||0)+r.correct;m.total=(m.total||0)+r.total;m.last=Date.now();m.recent=m.recent||[];m.recent.unshift({t:Date.now(),c:r.cat,l:r.lv,d:r.diff,r:r.result,s:r.score});m.recent=m.recent.slice(0,30)}
+function toMe(m){return{ok:true,visits:m.visits||0,plays:m.plays||0,wins:m.wins||0,pts:m.pts||0,best:m.best||0,correct:m.correct||0,total:m.total||0,last:m.last||m.lastSeen||null,recent:(m.recent||[]).slice(0,10)}}
+
+var HTTP={ /* Google Sheets (Apps Script) / Airtable (Worker) */
+post:function(b){return fetch(CFG.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(b)}).then(function(r){return r.json()})},
+login:function(id){return HTTP.post({action:"login",id:id})},
+play:function(id,r){var b=Object.assign({action:"play",id:id},r);return HTTP.post(b)},
+me:function(id){return fetch(CFG.url+"?action=me&id="+id).then(function(r){return r.json()})}};
+
+var SB={ /* Supabase */
+rpc:function(fn,a){return fetch(CFG.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:CFG.key,Authorization:"Bearer "+CFG.key,"Content-Type":"application/json"},body:JSON.stringify(a)}).then(function(r){return r.json()})},
+login:function(id){return SB.rpc("qq_login",{p_id:id})},
+play:function(id,r){return SB.rpc("qq_play",{p_id:id,p_cat:r.cat,p_lv:r.lv,p_diff:r.diff,p_result:r.result,p_kills:r.kills,p_hints:r.hints,p_score:r.score,p_correct:r.correct,p_total:r.total})},
+me:function(id){return SB.rpc("qq_me",{p_id:id})}};
+
+function ld(id){try{return JSON.parse(localStorage.getItem("qqh_"+id))}catch(e){return null}}
+function sv(id,m){try{localStorage.setItem("qqh_"+id,JSON.stringify(m))}catch(e){}}
+var LOC={ /* เก็บในเครื่อง/เบราว์เซอร์นี้ */
+login:function(id){var m=ld(id)||newDoc();m.visits=(m.visits||0)+1;m.last=Date.now();sv(id,m);return Promise.resolve({ok:true,name:""})},
+play:function(id,r){var m=ld(id)||newDoc();upd(m,r);sv(id,m);return Promise.resolve({ok:true})},
+me:function(id){return Promise.resolve(toMe(ld(id)||newDoc()))}};
+
+var CL={doc:null,ref:null,db:null,admin:false,name:"", /* บัญชี claude.ai */
+init:async function(){
+try{
+if(typeof claude=="undefined")throw 0;
+var u=await claude.use("user"),d=await claude.use("db");
+if(!u||!d)throw 0;
+var uid=await u.id();CL.admin=await u.canEdit();
+if(!uid)throw 0;
+CL.db=d;CL.ref=d.doc("plays/"+uid);
+var snap=await CL.ref.get();
+if(!snap.exists&&snap.metadata.fromCache)throw 0;
+CL.doc=snap.exists?snap.data():newDoc();
+CL.doc.visits=(CL.doc.visits||0)+1;CL.doc.last=Date.now();
+await CL.ref.set(CL.doc);
+try{var pf=await u.profiles([uid]);CL.name=(pf[uid]&&pf[uid].name)||""}catch(e){}
+return true}catch(e){return false}},
+login:function(){return Promise.resolve({ok:true,name:CL.name})},
+play:function(id,r){upd(CL.doc,r);return CL.ref.set(CL.doc).then(function(){return{ok:true}})},
+me:function(){return Promise.resolve(toMe(CL.doc))}};
+
+var B=null,NEEDID=true,SID="",SNAME="";
+async function boot(){
+var m=CFG.mode;
+if(m=="auto")m=CFG.url?(/supabase\.co/.test(CFG.url)?"supabase":"http"):(typeof claude!="undefined"?"claude":"local");
+if(m=="sheets"||m=="airtable")m="http";
+if(m=="claude"){
+if(await CL.init()){B=CL;NEEDID=false;menu();$("trk").textContent="👤 "+(CL.name||"บัญชี claude.ai")+" — บันทึกประวัติตามบัญชีนี้";return}
+B=LOC;$("trk").textContent="⚠️ ไม่ได้ล็อกอิน claude.ai จึงเก็บประวัติไว้ในเครื่องนี้แทน"}
+else if((m=="supabase"||m=="http")&&CFG.url){B=m=="supabase"?SB:HTTP}
+else{B=LOC;if(m!="local")$("trk").textContent="⚠️ ยังไม่ได้ตั้งค่าระบบหลังบ้าน จึงเก็บประวัติไว้ในเครื่องนี้"}
+loginScr()}
+
+function loginScr(){
+$("log").textContent="";
+$("qbox").innerHTML='<p>🔑 ใส่รหัสนักเรียน 5 หลัก</p><input id="sid" inputmode="numeric" maxlength="5" placeholder="เช่น 12345"><div id="serr" style="color:var(--hp);font-size:13px;min-height:18px;margin-top:4px"></div><button class="btn" id="lg">เข้าสู่เกม</button><button class="btn g" id="gs">เล่นโดยไม่บันทึกประวัติ</button>';
+try{var sv0=localStorage.getItem("sid");if(sv0)$("sid").value=sv0}catch(e){}
+$("lg").onclick=function(){
+var v=$("sid").value.trim();
+if(!/^[0-9]{5}$/.test(v)){$("serr").textContent="กรุณากรอกตัวเลข 5 หลักให้ครบ";return}
+$("lg").disabled=true;$("serr").textContent="กำลังตรวจสอบ...";
+B.login(v).then(function(r){
+if(!r||!r.ok){$("serr").textContent=(r&&r.error)||"ระบบขัดข้อง ตรวจสอบการตั้งค่า";$("lg").disabled=false;return}
+SID=v;SNAME=r.name||"";try{localStorage.setItem("sid",v)}catch(e){}
+menu();$("trk").textContent="👤 "+(SNAME||v)+" — บันทึกประวัติการเล่นแล้ว"
+}).catch(function(){$("serr").textContent="เชื่อมต่อระบบไม่ได้ ลองใหม่อีกครั้ง";$("lg").disabled=false})};
+$("gs").onclick=function(){SID="";menu();$("trk").textContent="เล่นโดยไม่บันทึกประวัติ"}}
+
+/* ===== เมนู ===== */
+var CAT="w",LV=1,DF="m";
+function bk(f){return '<button class="btn g" id="bk">← กลับ</button>'}
+function menu(){
+$("log").textContent="";
+$("qbox").innerHTML='<p>เลือกหมวด</p><button class="opt" id="c1">📖 คำศัพท์<span class="dsc">คำจีน ↔ ความหมายไทย (15 ข้อ)</span></button><button class="opt" id="c2">📝 ประโยค<span class="dsc">เลือกคำแปลของประโยคจีน (15 ข้อ)</span></button><button class="opt" id="c3">📊 ประวัติ คะแนน และระดับของฉัน</button>'+(NEEDID?'<button class="btn g" id="c4">🔑 เปลี่ยนรหัสนักเรียน</button>':'');
+$("c1").onclick=function(){lvMenu("w")};$("c2").onclick=function(){lvMenu("s")};$("c3").onclick=viewHist;
+if(NEEDID)$("c4").onclick=loginScr}
+function lvMenu(c){
+CAT=c;
+var d=["พื้นฐาน มีพินอินช่วยเสมอ","ต่อยอด คำและประโยคชีวิตประจำวัน","ขั้นกลาง คำที่ใช้บ่อยขึ้น"],h="<p>"+(c=="w"?"📖 คำศัพท์":"📝 ประโยค")+" — เลือกระดับ</p>";
+for(var i=1;i<=3;i++)h+='<button class="opt" data-l="'+i+'">HSK '+i+'<span class="dsc">'+d[i-1]+"</span></button>";
+$("qbox").innerHTML=h+bk();
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){dfMenu(+b.dataset.l)}});
+$("bk").onclick=menu}
+function dfMenu(l){
+LV=l;
+$("qbox").innerHTML='<p>HSK '+l+' — เลือกความยาก</p><button class="opt" id="d1">🎒 ม.ต้น<span class="dsc">แสดงพินอิน • ใบ้ 3 ครั้ง • มอนสเตอร์ปกติ</span></button><button class="opt" id="d2">🎓 ม.ปลาย<span class="dsc">'+(l==1?"ตัวเลือกใกล้เคียงกัน":"ซ่อนพินอิน • ตัวเลือกใกล้เคียงกัน")+' • ใบ้ 2 ครั้ง • มอนสเตอร์แรงกว่า</span></button>'+bk();
+$("d1").onclick=function(){DF="m";start()};$("d2").onclick=function(){DF="u";start()};
+$("bk").onclick=function(){lvMenu(CAT)}}
+
+/* ===== เกม ===== */
+var S,cur,locked,sel,used,pool=[],LIST=[],HMAX=3,SP=true;
+function start(){
+HMAX=DF=="u"?2:3;SP=(LV==1||DF=="m");
+LIST=(CAT=="w"?V:T)[LV].map(function(x){return x.split("|")});
+pool=shuffle(LIST.map(function(w){return{k:CAT=="w"?(Math.random()<.5?"w":"v"):"s",w:w}}));
+S={hp:100,max:100,lv:1,xp:0,stage:0,streak:0,kills:0,hints:HMAX,score:0,correct:0,n:0};
+newMon();ask();
+$("log").textContent="HSK "+LV+" • "+DN[DF]+" — มอนสเตอร์ปรากฏตัว!"}
+function newMon(){var m=MON[S.stage%MON.length];S.mhpMax=Math.round((40+S.stage*15+LV*5)*(DF=="u"?1.2:1));S.mhp=S.mhpMax;S.mem=m[0];S.mname=m[1]+(S.stage>=MON.length?" +"+Math.floor(S.stage/MON.length):"");S.stage++;draw()}
+function draw(){
+$("lv").textContent="HSK "+LV+" • "+DN[DF]+" | Lv "+S.lv+" | คอมโบ x"+S.streak;
+$("st").textContent="ข้อ "+Math.min(S.n+1,Q)+"/"+Q+" | ⭐ "+S.score;
+$("xp").style.width=(S.xp/(S.lv*30))*100+"%";
+$("hhp").style.width=Math.max(0,S.hp/S.max*100)+"%";
+$("hv").textContent=Math.max(0,S.hp)+"/"+S.max;
+$("mon").textContent=S.mem;$("mn").textContent=S.mname;
+$("mhp").style.width=Math.max(0,S.mhp/S.mhpMax*100)+"%";
+$("mv").textContent=Math.max(0,S.mhp)+"/"+S.mhpMax}
+function mkQ(){
+if(!pool.length)return null;
+var it=pool.pop(),w=it.w;
+var f=it.k=="v"?function(x){return x[0]}:function(x){return x[2]};
+var o=shuffle(LIST.filter(function(x){return x!==w}));
+if(DF=="u")o.sort(function(a,b){return Math.abs(f(a).length-f(w).length)-Math.abs(f(b).length-f(w).length)});
+var all=shuffle([w].concat(o.slice(0,3))),py=SP?'<br><small>'+w[1]+'</small>':"";
+if(it.k=="s")return{t:'<small>📝 ประโยค</small><br><span class="hz">'+w[0]+'</span>'+py+'<br>แปลว่าอะไร?',o:all.map(function(x){return x[2]}),a:all.indexOf(w),h:"คำสำคัญ: <b>"+w[3]+"</b>"};
+if(it.k=="w")return{t:'<small>📖 คำศัพท์</small><br><span class="hz">'+w[0]+'</span>'+py+'<br>แปลว่าอะไร?',o:all.map(function(x){return x[2]}),a:all.indexOf(w),h:SP?"ตัวอักษรแรกของคำตอบคือ <b>“"+w[2].charAt(0)+"”</b>":"คำอ่านคือ <b>"+w[1]+"</b>"};
+return{t:'<small>📖 คำศัพท์</small><br>คำว่า “'+w[2]+'” ตรงกับคำจีนใด?',o:all.map(function(x){return x[0]+(SP?' <small>('+x[1]+')</small>':"")}),a:all.indexOf(w),h:"คำนี้มี <b>"+w[0].length+"</b> ตัวอักษร"}}
+function ask(){
+cur=mkQ();if(!cur)return fin("win");
+locked=false;sel=null;used=false;draw();
+var h="<p>"+cur.t+"</p>";
+cur.o.forEach(function(t,k){h+='<button class="opt" data-k="'+k+'">'+t+"</button>"});
+h+='<div style="display:flex;gap:8px"><button class="btn" id="hint" style="background:var(--xp);color:#1d1b2e;margin:12px 0 0;flex:1">💡 ใบ้ ('+S.hints+')</button><button class="btn" id="go" disabled style="margin:12px 0 0;flex:2">⚔️ โจมตี!</button></div>';
+$("qbox").innerHTML=h;
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.onclick=function(){
+if(locked)return;
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(o){o.classList.remove("sel")});
+b.classList.add("sel");sel=b;$("go").disabled=false}});
+$("go").onclick=function(){if(sel&&!locked)pick(sel)};
+$("hint").disabled=S.hints<1;
+$("hint").onclick=function(){if(locked||used||S.hints<1)return;used=true;S.hints--;$("hint").disabled=true;$("hint").textContent="💡 ใช้แล้ว";$("log").innerHTML="💡 "+cur.h+" (ข้อนี้หัก 30 คะแนน)"}}
+function fl(txt,col,x){var e=document.createElement("div");e.className="fl";e.textContent=txt;e.style.color=col;e.style.left=x+"%";e.style.top="30%";$("arena").appendChild(e);setTimeout(function(){e.remove()},800)}
+function shake(id){var e=$(id);e.classList.remove("hit");void e.offsetWidth;e.classList.add("hit")}
+function pick(b){
+if(locked)return;locked=true;$("go").disabled=true;$("hint").disabled=true;
+var ok=+b.dataset.k===cur.a;S.n++;
+Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(o){if(+o.dataset.k===cur.a)o.classList.add("ok")});
+if(ok){
+S.correct++;S.streak++;
+var pts=Math.max(0,100+Math.min(S.streak-1,5)*20-(used?30:0)),d=20+S.lv*5+(S.streak-1)*5;
+S.score+=pts;S.mhp-=d;
+$("hero").classList.add("dash");setTimeout(function(){$("hero").classList.remove("dash")},200);
+shake("mon");fl("-"+d,"#e5484d",70);fl("+"+pts,"#f5a524",35);
+$("log").textContent="ถูกต้อง! +"+pts+" คะแนน"+(S.streak>1?" (คอมโบ x"+S.streak+")":"");
+}else{
+b.classList.add("no");
+var md=(DF=="u"?14+S.stage*3:10+S.stage*2);S.hp-=md;S.streak=0;
+shake("hero");fl("-"+md,"#e5484d",15);
+$("log").textContent="ผิด! มอนสเตอร์โจมตีคุณ "+md+" ดาเมจ"}
+draw();setTimeout(next,1000)}
+function next(){
+if(S.hp<=0)return fin("lose");
+if(S.mhp<=0){
+S.kills++;S.xp+=15+S.stage*3;
+var msg="ชนะ "+S.mname+"! ฟื้น HP +20";
+S.hp=Math.min(S.max,S.hp+20);
+while(S.xp>=S.lv*30){S.xp-=S.lv*30;S.lv++;S.max+=15;S.hp=S.max;msg+=" ⭐เลเวลอัป! Lv "+S.lv}
+newMon();$("log").textContent=msg}
+if(S.n>=Q)return fin("win");
+ask()}
+function save(r){
+if(!B||(NEEDID&&!SID)){$("trk").textContent="ไม่ได้บันทึกประวัติ (เล่นโดยไม่ล็อกอิน)";return}
+$("trk").textContent="กำลังบันทึกผล...";
+B.play(SID,r).then(function(x){$("trk").textContent=x&&x.ok!==false&&!x.error&&!x.message?"✅ บันทึกผลลงประวัติแล้ว":"⚠️ บันทึกไม่สำเร็จ"}).catch(function(){$("trk").textContent="⚠️ บันทึกไม่สำเร็จ"})}
+function fin(res){
+var bonus=res=="win"?Math.max(0,S.hp)*2:0;S.score+=bonus;
+var a=S.n?S.correct/S.n*100:0,r=rk(a);
+save({cat:CAT,lv:LV,diff:DF,result:res,kills:S.kills,hints:HMAX-S.hints,score:S.score,correct:S.correct,total:S.n});
+draw();
+var nx=res=="win"&&LV<3;
+$("qbox").innerHTML='<div class="over"><div style="font-size:52px">'+(res=="win"?"🏆":"💀")+'</div><h2>'+(res=="win"?"ผ่านด่านแล้ว!":"พ่ายแพ้")+'</h2><div class="score">⭐ '+S.score+'</div><div class="rank">'+r[0]+' ระดับ: '+r[1]+'</div><p>ตอบถูก '+S.correct+'/'+S.n+' ข้อ ('+Math.round(a)+'%)<br>ฆ่ามอนสเตอร์ '+S.kills+' ตัว'+(bonus?' • โบนัส HP +'+bonus:"")+'</p>'+(nx?'<button class="btn" id="nx">ไป HSK '+(LV+1)+'</button>':"")+'<button class="btn" id="re" style="background:var(--ok);color:#fff">เล่นซ้ำ</button><button class="btn g" id="mn2">เมนูหลัก</button></div>';
+if(nx)$("nx").onclick=function(){LV++;start()};
+$("re").onclick=start;$("mn2").onclick=menu}
+
+/* ===== ประวัติ ===== */
+function recHtml(rs){var h="";(rs||[]).slice(0,10).forEach(function(r){h+='<div class="row"><span>'+fd(r.t)+" "+CN[r.c]+" HSK"+r.l+(r.d?" "+DN[r.d]:"")+"</span><span>"+(RS[r.r]||"")+" ⭐"+(r.s||0)+"</span></div>"});return h||'<div class="row">ยังไม่มีประวัติการเล่น</div>'}
+function accOf(m){return m.total?m.correct/m.total*100:0}
+function histHtml(r){
+var a=accOf(r),k=r.plays?rk(a):["❔","ยังไม่มีข้อมูล"];
+return '<div style="text-align:center"><div class="score" style="font-size:26px">'+k[0]+" "+k[1]+'</div></div><div class="row"><span>ความแม่นยำรวม</span><b>'+Math.round(a)+'%</b></div><div class="row"><span>เล่น '+r.plays+" รอบ | ผ่าน "+r.wins+'</span><span>เข้าใช้ '+r.visits+' ครั้ง</span></div><div class="row"><span>คะแนนรวม ⭐'+r.pts+' | สูงสุด ⭐'+r.best+"</span><span>ล่าสุด "+fd(r.last)+"</span></div>"+recHtml(r.recent)}
+async function adminList(){
+var snap=await CL.db.collection("plays").get(),u=await claude.use("user"),docs=snap.docs.slice(),pf=await u.profiles(docs.map(function(d){return d.id}));
+docs.sort(function(a,b){return(b.data().last||0)-(a.data().last||0)});
+return docs.map(function(d){var m=toMe(d.data()),n=(pf[d.id]&&pf[d.id].name)||("ผู้เล่น "+d.id.slice(0,4));return"<details><summary>"+esc(n)+" — เล่น "+m.plays+" | ผ่าน "+m.wins+" | ⭐"+m.pts+" | "+(m.plays?rk(accOf(m))[1]:"-")+"</summary>"+recHtml(m.recent)+"</details>"}).join("")}
+function viewHist(){
+var h="<p>📊 ประวัติของฉัน</p>";
+if(NEEDID&&!SID){$("qbox").innerHTML=h+'<div class="row">ต้องเข้าสู่ระบบด้วยรหัสนักเรียนก่อน</div>'+bk();$("bk").onclick=menu;return}
+$("qbox").innerHTML=h+'<div class="row">กำลังโหลด...</div>'+bk();$("bk").onclick=menu;
+B.me(SID).then(async function(r){
+if(!r||!r.ok)throw 0;
+var x=h+histHtml(r);
+if(B===CL&&CL.admin){try{x+="<p>👥 ผู้เล่นทั้งหมด (ผู้ดูแล)</p>"+await adminList()}catch(e){}}
+$("qbox").innerHTML=x+bk();$("bk").onclick=menu
+}).catch(function(){$("qbox").innerHTML=h+'<div class="row">โหลดประวัติไม่ได้</div>'+bk();$("bk").onclick=menu})}
+
+boot();
+</script>
+</body>
+</html>
